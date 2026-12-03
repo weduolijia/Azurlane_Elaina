@@ -141,7 +141,8 @@ DOWNLOAD_APK() {
         # 普通APK模式下载逻辑
         APK_FILENAME="${GAME_SERVER}.apk"
         echo "正在下载APK..."
-        curl -L -o "${DOWNLOAD_DIR}/${APK_FILENAME}" "${APK_URL}"
+        # 官方包 CDN 对无浏览器 UA 的请求返回 403，下载时必须带 UA 和 Referer
+        curl -L -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -H "Referer: https://game.bilibili.com/blhx/" -o "${DOWNLOAD_DIR}/${APK_FILENAME}" "${APK_URL}"
         if [ $? -ne 0 ]; then
             echo "APK下载失败"
             exit 1
